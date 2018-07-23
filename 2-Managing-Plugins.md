@@ -76,7 +76,7 @@ Then I would save these settings and run an MIS test at the bottom of the page.
 
 If I were to then enter “dduck” as my username in the MIS test, it will run a query based on all the settings we have input to try and find all the information about a user with the username “dduck”, which for me would return:
 
-``
+```
 Anon Object
 (
 [Full Name] => Daffy Duck
@@ -86,7 +86,7 @@ Some County
 AB1 2CD
 [Date of Birth] => 1926-01-13
 )
-``
+```
 
 However, the Date of Birth is not in a particular nice format, so let’s change that. This is where it becomes a little more complex and we have to start using the Field Functions and Aliases. You also have to know some SQL.
 
@@ -100,7 +100,7 @@ So what we will do here is for the “Date of Birth” field, we will add that f
 
 Now let’s save those settings and run our MIS test again and see what results we get:
 
-``
+```
 Anon Object
 (
 [Full Name] => Daffy Duck
@@ -110,7 +110,7 @@ Some County
 AB1 2CD
 [Date of Birth] => 13/01/1926
 )
-``
+```
 
 So you can see now we have the Date of Birth in a different format.
 
