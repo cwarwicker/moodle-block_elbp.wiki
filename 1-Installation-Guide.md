@@ -47,7 +47,7 @@ elbp_addsuptutor - This role is used to assign staff members to individual stude
 elbp_manager - This role is used to define users who should have access to the ELBPs of every student in the system. If you wish to use this role, the users should be assigned in the frontpage context.
 
 
-## 1.4.1 Main Configuration
+### 1.4.1 Main Configuration
 
 These settings allow you to customise the main settings of the block, such as its display name, as some institutions may have been using blocks previously called “Personal Learning Plan” or “Individual Learning Plan”, etc… so they may wish to rename this block to avoid confusion amongst their staff and students.
 
@@ -57,7 +57,7 @@ Next is the alerts configuration. This allows us to enable or disable email aler
 
 Lastly we have the Student Progress Bar configuration, where you can enable/disable the Student Progress Bar, which is like a traffic light system, where you can define colours and titles and assign students to a colour.
 
-## 1.4.2 Environment
+### 1.4.2 Environment
 
 The Environment page is currently only available if you are using a MySQL database. It will show you some details about your Moodle server and your installation of the ELBP block.
 
@@ -70,7 +70,7 @@ The second section lists all the database tables in the ELBP, the number of reco
 ![](https://image.ibb.co/my38By/2.png)
 
 
-## 1.4.3 Settings Configuration
+### 1.4.3 Settings Configuration
 
 These general settings allow you to define system settings for the ELBP.
 
@@ -85,3 +85,72 @@ Alternatively, next we have the exclude courses setting. If you have any courses
 Next is the appearance section, where you can choose which moodle theme layout to use (it is highly recommended to use one with a full page width and no blocks). You can also choose where the ELBP dock should be on the screen and upload your own logo to appear on printable pages.
 
 Finally, if you have written your own user guides for staff and/or students, you can upload them here and they will appear on the block for them to download.
+
+
+### 1.4.4 MIS Settings
+
+Various ELBP plugins allow you to connect to an external data source to bring in data, rather than using the Moodle database. On this page you can setup connections to those data sources and assign them to any installed plugins.
+
+The ELBP supports connecting to the following databases: MySQL, SQL Server, Oracle, Microsoft Access, PostgreSQL, Firebird, SQLite.
+
+The top section of this page shows you which PHP Extensions are required to connect to various different databases, and which ones you have installed. If you wish to connect to a database but do not have any of the required extensions installed, you will need to install them before you can connect.
+
+![](https://image.ibb.co/kFREJd/3.png)
+
+The next section lists any MIS connections you have created.
+
+The next section allows you to create a new MIS connection.
+
+Firstly give it a unique name.
+
+Then select what database type you are connecting to.
+
+Then fill out the connection details: host, username, password, database name. The host field will different depending on the type of database connection. If you are unsure what to put here, click on the little help icon next to “Create New MIS Connection” for some examples.
+
+Once you have filled out the connection details, you can “Test” the connection to see if it works. If it does, you can then save it.
+
+Once you have saved it, the next section allows us to assign MIS connections to ELBP plugins to be used, but you won’t have any plugins installed yet, so this can be done later.
+
+### 1.4.5 Plugins
+
+This is where we install and manage all the ELBP plugins. By default none of them are installed when the block is installed, as different institutions may want to use different plugins, so it’s totally up to you which ones you want to install.
+
+To install a new plugin select it from the drop down menu. All core ELBP plugins are listed under the “Core” option, whilst any plugins that may come with external blocks (e.g. the Timetable block or Gradetracker block) can be found by navigating through the blocks in the drop down menu.
+
+The plugin should install very quickly and will populate its settings with default values which you can change if you wish.
+
+Once the plugin is installed it will appear in the “Manage Plugins” section below, though it will be disabled for the time being, until you are happy that you want people to be able to start using it.
+
+To manage the settings of a plugin, click the “Settings” link next to it, and to uninstall a plugin, click the red cross in the uninstall column.
+
+See section #2 for details on each individual plugin.
+
+Once you have installed and configured all the plugins you want, you will need to put them into a layout and group. There should be a default layout and group already created for you, which you can use.
+
+The layouts allow you to specify completely different groups/orders of plugins for individual courses.
+
+The groups allow you to group similar plugins together into tabs.
+
+You can add plugins to the group by clicking the "Start Adding Plugins" link and then clicking on the ungrouped plugins, they should then move into the relevant highlighted section and can be dragged around to re-order them.
+
+![](https://image.ibb.co/kKyrWy/4.png)
+
+
+### 1.4.6 Actions
+
+The Actions tab allows you to run ELBP-related actions against users.
+
+Firstly you can reset changes to plugin box colours, either of all users or a specific user.
+
+Next you can set individual capabilities, to override a user’s role capabilities. For example, one particular student may be abusing the ability to add comments to Targets, and rather than create a new role to PREVENT that capability and add him to that role, you can just go to Actions and set his capability to PREVENT.
+
+
+## 1.5 Permissions/Capabilities
+
+The capabilities for each of the roles should already be set up for you, but to clarify what you will need to do:
+
+If you want to have the ELBP block on the frontpage of Moodle, use the elbp_frontpageteacher role (or your own role if you have one, making sure to copy the capabilities from the default one) and assign your staff members to that role on the frontpage. They should then see the "My Students" link instead of "My ELBP", which students will see.
+
+Add any managers to the elbp_manager role on the frontpage.
+
+Personal Tutors and Additional Support Tutors do not have to be added to their roles anywhere, the roles are used for the assigning of staff members to students, which is done for you when relationships are created, which will be covered later on.
