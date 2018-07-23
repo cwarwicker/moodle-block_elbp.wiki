@@ -18,7 +18,7 @@ This github repository contains only the core ELBP block, but the Electronic Lea
 **ELBP**
 This is the core ELBP block which holds all the functionality to use the ELBP.
 
-**[ELBP_TIMETABLE](https://github.com/cwarwicker/moodle-block_elbp_timetable)**
+[ELBP_TIMETABLE](https://github.com/cwarwicker/moodle-block_elbp_timetable)
 The elbp_timetable block is a plugin of the core ELBP block. Within the ELBP it will show a student’s timetable in a grid format, with options to look at a Daily view, Weekly view, Monthly view or Yearly view. The block itself can also be added to a page, which will show the student’s lessons that day, as well as a link to view their full timetable.
 
 This block itself is not required if you do not want to use it.
