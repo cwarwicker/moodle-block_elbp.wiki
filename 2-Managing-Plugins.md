@@ -20,6 +20,8 @@ All core plugins can be installed from the Plugins Configuration page and select
 
 ### 2.1.1 Student Profile
 
+The Student Profile plugin sits at the top of the ELBP and displays information about the student as well as a Student Information area which the students can fill out like a kind of mini profile. Unlike all other plugins, it does not appear as a box, and cannot be added to a plugin group.
+
 **Main : Extras**
 
 The Extras section of the Main tab lets you choose whether some extra bits of information should be displayed on the profile.
@@ -121,6 +123,12 @@ Also on this page we have an MIS Contact section. If we are allowing students to
 Once you have finished setting up the Student Profile and made sure it is enabled, you should be able to see it has appeared on the ELBP when you view a student.
 
 ![](https://image.ibb.co/jHHUJd/10.png)
+
+
+### 2.1.2 Targets
+
+The Targets plugin is used so that students can have individual targets set for them to achieve.
+
 
 
 
