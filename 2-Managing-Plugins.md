@@ -129,6 +129,53 @@ Once you have finished setting up the Student Profile and made sure it is enable
 
 The Targets plugin is used so that students can have individual targets set for them to achieve.
 
+**Main**
 
+As well as the core options, under the main tab we have automation settings, which allow the target status to be set to achieved when the progress is changed to 100% and vice-versa, and a setting to integrate targets into the student calendars.
+
+**Settings**
+
+The “Settings” tab allows us to customise our Target Statuses, Attributes and Instructions. On installation of the plugin it should have created some default values for you, which you may wish to keep or you may wish to change.
+
+The Target statuses allow you to define the status of each target, by default these options are “To Be Achieved”, “Partially Achieved”, “Achieved” and “Withdrawn”. There are some check boxes next to each status as well, which allow you to define which of these statuses should be considered “Achieved/Complete/Met”, which of these statuses should be ignored and won’t be checked for its deadline, nor will it be included in progress reports. And “List in Summary” means that the last 5 targets of this status will be listed on the student’s Target summary on the ELBP.
+
+Attributes are done in the same way across any plugin which uses them, they are pieces of information you want to be stored against a given record (a target in this case). Our default values here should be: “Target Type” and “Target. For more information on plugin attributes, see that section of the wiki.
+
+In the Targets plugin we also have the “Target Hover” setting, which lets us define which of our attributes is our main target content so that we can display it in tooltips from other plugins. By default this will be the “Target” attribute.
+
+Then we have "Target Filter", which lets you filter targets by a particular attribute when viewing the expanded list.
+
+And finally we have Target Instructions which is displayed at the top of the New Target form, as instructions for creating a new Target.
+
+Once you have finished setting up your Plugin, you will need to add it to a Plugin Group and ensure it is enabled.
+
+Then if you view a student’s ELBP, you should see the Targets plugin is now available.
+
+![](https://image.ibb.co/bJqvw8/1.png)
+
+
+### 2.1.3 Tutorials
+
+The Tutorials plugin is used so that Personal Tutors can set Tutorial records for a student, recording what was discussed, any targets that were set, etc…
+
+**Main**
+
+As well as the core options, you can also choose how many tutorial records to show in the summary list.
+
+**Settings**
+
+The “Settings” tab allows us to define attributes to be included in Tutorials, so we can record whatever data we want. By default these will be set to: Tutor Comments and Student Comments. For more information on plugin attributes, see that section of the wiki.
+
+Next we have the “Tutorial Hooks” section, which allows us to hook in data from other plugins. Supported hooks for Tutorials: Targets, Attendance (Avg/Total).
+
+For example, if we have no hooks, when we set up a Tutorial it will just be a box for the date, a box for Tutor Comments and a box for Student comments. But if we enable the Hook to the Targets plugin, then we can add Targets specifically to that Tutorial (they will also appear in the Targets plugin box).
+
+Finally we have the “Tutorial Instructions” for when people are setting up new Tutorials.
+
+Once you have finished setting up your Plugin, you will need to add it to a Plugin Group and ensure it is enabled.
+
+Then if you view a student’s ELBP, you should see the Tutorials plugin is now available.
+
+![](https://image.ibb.co/b2MDio/2.png)
 
 
