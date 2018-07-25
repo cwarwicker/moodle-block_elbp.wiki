@@ -10,11 +10,11 @@ If a field is Optional, the column must still exist in the CSV, it just means it
 
 | Field           	| Data Type    	| Required/Optional 	| Example     	| Notes                                                                                                                                                                                           	|
 |-----------------	|--------------	|-------------------	|-------------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| **username**        	| Alphanumeric 	| Required          	| 12345       	| This must match either a "username" or "idnumber" of a user, depending on which field you choose in your data settings                                                                          	|
-| **type**            	| Alphanumeric 	| Required          	| Attendance  	| This must match one of the "Types" as defined in your Attendance settings                                                                                                                       	|
-| **period**          	| Alphanumeric 	| Required          	| Last 7 Days 	| This must match one of the "Periods" as defined in your Attendance settings                                                                                                                     	|
-| **courseshortname** 	| Alphanumeric 	| Required          	| X101_18     	| If set, this must match either the "shortname" or "idnumber" of a course, depending on which field you choose in your data settings. If blank, the import will assume this is an Overall record 	|
-| **value**           	| Int          	| Required          	| 75          	| This is the value you are setting                                                                                                                                                               	|
+| username       	| Alphanumeric 	| Required          	| 12345       	| This must match either a "username" or "idnumber" of a user, depending on which field you choose in your data settings                                                                          	|
+| type            	| Alphanumeric 	| Required          	| Attendance  	| This must match one of the "Types" as defined in your Attendance settings                                                                                                                       	|
+| period          	| Alphanumeric 	| Required          	| Last 7 Days 	| This must match one of the "Periods" as defined in your Attendance settings                                                                                                                     	|
+| courseshortname 	| Alphanumeric 	| Required          	| X101_18     	| If set, this must match either the "shortname" or "idnumber" of a course, depending on which field you choose in your data settings. If blank, the import will assume this is an Overall record 	|
+| value           	| Int          	| Required          	| 75          	| This is the value you are setting                                                                                                                                                               	|
 
 
 ## 5.2 Register
