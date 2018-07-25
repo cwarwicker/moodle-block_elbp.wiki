@@ -256,7 +256,6 @@ Array
 (
 [username] => 271040
 [course] =>
-Bedford College Electronic Learning Blue Print Administration User Guide 27
 [type] => Attendance
 [period] => Last 28 Days
 [value] => 80
