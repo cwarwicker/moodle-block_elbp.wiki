@@ -330,3 +330,139 @@ Once you have finished setting up your Plugin, you will need to add it to a Plug
 Then if you view a student’s ELBP, you should see the Attendance plugin is now available.
 
 ![](https://image.ibb.co/cDniYo/6.png)
+
+
+### 2.1.5 Attachments
+
+The Attachments plugin is used to provide a space for file uploads that should only be visible by that individual student and so cannot be added to their course page.
+
+**Main**
+
+As well as the core options, we have the “Attachments Configuration” section we can choose what document types we want to allow to be uploaded. By default none of these will be selected, so you will need to choose some. You can also specify others if the type you are looking for isn’t listed anywhere, but it must be a valid [MIME type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Complete_list_of_MIME_types).
+
+The “Max File Size” setting cannot be edited, it just uses the web server’s setting.
+
+Once you have finished setting up your Plugin, you will need to add it to a Plugin Group and ensure it is enabled.
+Then if you view a student’s ELBP, you should see the Attachments plugin is now available.
+
+![](https://image.ibb.co/iYjxto/7.png)
+
+
+### 2.1.6 Comments
+
+The Comments plugin is used to allow staff members to write comments about the student. These could be positive comments, such as praising the student for working hard, or negative comments to do with behaviour, attendance, quality of work, etc… They can either be visible to the student, or hidden, and can also be published to the Parent Portal, if you are using that plugin.
+
+**Main**
+
+As well as the core options, you can also chose how many comments to show in the summary box.
+
+**Settings**
+
+The “Settings” tab allows us to define attributes to be included in Comments, so we can record whatever data we want. By default these will be set to: Category, Comment and Action Taken. For more information on plugin attributes, see that section of the wiki.
+
+We can also change which attribute should be used as the title for each comment, and upload our own icons for positive/negative, if you do not want to use the ones provided.
+
+
+Once you have finished setting up your Plugin, you will need to add it to a Plugin Group and ensure it is enabled.
+
+Then if you view a student’s ELBP, you should see the Comments plugin is now available.
+
+![](https://image.ibb.co/jFt7to/8.png)
+
+
+### 2.1.7 Register
+
+The Register plugin is used to display a student’s register information, so that both the student and staff can see which lessons the student was present/absent/etc… for.
+
+**Settings**
+
+The “Settings” tab allows us to define the start and end of our academic year, so that we can display the weeks correctly.
+For example, your academic year might start on 01-09-2014, which you would want to be displayed as “Week 1”. So for “Start Date/Week” you would set the date to “01-09-2014” and the week number to “1”. And do the same for the end of the academic year.
+
+Next we have the “Value Settings” section where we can define codes and what they mean on the register. For example, your institution might use the following codes on your registers:
+
+“/” Present
+“L” Late
+“A” Absent
+“E” Excused
+Etc…
+
+So here is where you would setup the codes and their titles.
+
+We can also chose whether to show the name of the moodle course (if the register event is linked to one) or the register event description, or both.
+
+**MIS**
+
+The “MIS” tab allows us to setup the plugin to draw in data from an external data source, rather than using the Moodle database. If you want to use the Moodle database instead, you can skip this bit.
+
+To set up the Register plugin to use an MIS connection, you must first go back to the main Configuration page and create an MIS connection (unless you have already done so) and link it up to the Register plugin. Then come back to the “MIS” tab in the Register settings and change “Moodle Database” to “MIS” and save the change, then you should see some extra MIS settings.
+
+So to setup the MIS connection, first we need to enter the name of the table or view what we will be querying. Then – optionally – any SQL you need to be executed after the connection is established.
+
+Next we need to choose how we are going to find a user in the table/view, will it be by their Moodle username or their Moodle idnumber field?
+
+Next we have the “MIS Field Mapping” section, where we define what the column names are in our table/view so that we can SELECT the correct data.
+
+The “ID” field should refer to a unique id column (this is optional, but helpful).
+
+The “username” field should refer to a column containing data that will match the user’s Moodle username or Moodle idnumber, depending on which you chose in that setting previously.
+
+The “Day Name” field should refer to a column containing the name of the day that particular record is for.
+
+The “Day Number” field should refer to a column containing the number of the day that particular record is for, e.g. where Monday = 1 to Sunday = 7, or Monday = 0 to Sunday = 6. This is so we can order it by day.
+
+The “Course” field should refer to a column containing data that will match the course’s Moodle shortname or Moodle idnumber, depending on which you chose in that setting previously.
+
+The “Description” field should refer to a column containing a description of the event/lesson/etc… This will probably be the title of the course, whereas the “course” field is a code.
+
+The “Start Time” field should refer to a column containing the start time of that particular event. This should be in the format: 00:00, e.g. 12:30
+
+The “End Time” field should refer to a column containing the end time of that particular event. This should be in the format: 00:00, e.g. 13:30
+
+The “Week” field should refer to a column containing the week number of that particular record.
+
+The “Value” field should refer to a column containing the value the student has for that particular record. This should match one of the Values you previously set, such as “/”, “A”, “L”, etc…
+
+Once you have saved these changes, we can run a test MIS query at the bottom of the page, to see if it is returning the data you think it should be.
+
+**Data**
+
+The “Data” tab allows us to import Register data directly into our Moodle database, using a CSV spreadsheet. You can download an example csv and a template csv to fill out with data to be imported.
+
+You can also choose what to do should the import script come across any users or courses that don’t actually exist in Moodle.
+
+
+You could use this to manually import Register data every day/week/etc… but if possible, the best thing to do (if you want to use the Moodle database) would be to setup a cron, using the “Crons” tab.
+
+**Crons**
+
+To setup a cron, first choose to enable it. Then choose when you want the cron to run. You can choose either a specific time, or to run “Every…”
+
+For example if you choose:
+- Timing: Specific Time
+- Hour: 05
+- Minute: 30
+
+Then the cron will run at 05:30 every day.
+
+If you choose:
+- Timing: Every…
+- Hour: 01
+- Minute: 15
+
+Then the cron will run every 1 hour and 15 minutes.
+
+Lastly all you have to do is specify where on your server the CSV file will be located to process and import.
+
+The cron will use the exact same script to import the data as is run when you run the import manually from the “Data” tab. So the best thing to do is to test it first using the “Data” tab to ensure that your CSV is in the correct format and working, and then set it up as a cron.
+
+If the cron attempts to run but cannot find the file specified, it will fail.
+
+Best practice would be to have the CSV automatically generated and placed in that location every night, or every [whatever period you want it to run].
+
+
+Once you have finished setting up your Plugin, you will need to add it to a Plugin Group and ensure it is enabled.
+
+Then if you view a student’s ELBP, you should see the Register plugin is now available.
+
+![](https://image.ibb.co/hr4SR8/9.png)
