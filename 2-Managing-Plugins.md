@@ -179,3 +179,154 @@ Then if you view a student’s ELBP, you should see the Tutorials plugin is now 
 ![](https://image.ibb.co/b2MDio/2.png)
 
 
+### 2.1.4 Attendance
+
+The Attendance plugin is used to display the students Attendance, Punctuality, etc… so that they and any of their tutors can see it.
+
+**Settings**
+
+The “Settings” tab allows us to customise how our Attendance plugin will work – what types of data it will store (e.g. Attendance, Punctuality, Lateness, Whatever, etc…), what periods of time to store it against (e.g. Term 1, Term 2, Last 7 Days, Last 28 Days, etc…).
+
+The first Settings section lets us choose what courses we want to display Attendance information for. If you do not use Meta/Child courses, then just tick “Both” for this. And also choose which name you want to be displayed for the course.
+
+Next we have the “Record Types” section, where we can define the record types we want to record. By default this will be “Attendance” and “Punctuality”, but you can change them to whatever you want, e.g. “Absent”, “Late”, “Present”, “Lizard”, etc… They should also have a 1 or 2 character short code, which should be unique, e.g. if you have “Attendance” and “Absent”, they should not both have the short code “A”.
+
+Next we have the “Record Periods” section, where we can choose what periods of time we are storing the data against. By default this will be “Last 7 Days”, “Last 28 Days” and “Total”, but again, you can change them to whatever you want.
+
+Next we have the “Tracking” section, which lets us setup Attendance tracking. This is only available when using the Moodle database, not when using an MIS connection. If you enable this, you can choose the date to start tracking, what period of time it should show tracking for, and what period of time it should be before it writes changes to the database. For example if I set:
+
+- Track changes every 7 days
+- Tracking period 60 days
+- Start date 21-09-2014
+
+That would mean that, starting on 21-09-2014, every 7 days it would store in a tracking table what the student’s current Attendance data is. Then on the ELBP we would be able to look back over the previous 60 days and see what the Attendance was at every 7 day interval.
+
+NOTE: The tracking table in the database gets VERY large.
+
+Example:
+
+![](https://image.ibb.co/iGL63o/3.png)
+
+Lastly we have the “Profile Summary” section. If you have the Student Profile plugin installed and enabled, this will allow us to display a summary of the Attendance data in the Student Profile. To do so, simply choose which period you would like to be displayed for each Type. We generally recommend having a “Total” or “Overall” period, for just such an occasion.
+
+**MIS**
+
+The “MIS” tab lets us connect to an external data source to bring in the Attendance data, rather than using the Moodle database to store it. If you don’t want to use an MIS connection, you can skip this bit.
+
+To setup the plugin to use an MIS connection, firstly you will need to go back to the main Configuration page and create an MIS connection (unless you have already created one you wish to use), then assign it to the Attendance & Punctuality plugin. Now return to the MIS tab on the Attendance & Punctuality settings and change the tick box from “Moodle Database” to “MIS” and save the change. Then you should see various extra settings for the MIS connection.
+
+In order to use the MIS option instead of the Moodle database, your table/view that we will be querying must be in the format of: (id, username, course, type, period, value), though the column names can be different if you want, that is what they must contain. So there must be a new row for each combination of Type and Period for a student. Example:
+
+![](https://image.ibb.co/cft7to/4.png)
+
+Where the course is “NULL” denotes the overall data for that student, not specific to an individual course.
+
+In the future we will attempt to broaden the requirements of this plugin, so that if your Attendance data is in a very different format, it will still work without having to create a view to format it like this.
+
+So to setup the MIS connection, first we need to enter the name of the table or view what we will be querying. Then – optionally – any SQL you need to be executed after the connection is established.
+
+Next we need to choose how we are going to find a user in the table/view, will it be by their Moodle username or their Moodle idnumber field?
+
+Then similarly for the courses, how are we going to find a course in the table/view? Will it be by the Moodle shortname or Moodle idnumber field?
+
+Next we have the “MIS Field Mapping” section, where we define what the column names are in our table/view so that we can SELECT the correct data.
+
+The “ID” field should refer to a unique id column (this is optional, but helpful).
+
+The “username” field should refer to a column containing data that will match the user’s Moodle username or Moodle idnumber, depending on which you chose in that setting previously.
+
+The “course” field should refer to a column containing data that will match the course’s Moodle shortname or Moodle idnumber, depending on which you chose in that setting previously.
+
+The “type” field should refer to a column that will contain a valid Type, as defined in your plugin’s settings (e.g. “Attendance”, “Punctuality”, etc…)
+
+The “period” field should refer to a column that will contain a valid Period, as defined in your plugin’s settings (e.g. “Last 7 Days”, “Last 28 Days”, “Total”, etc…)
+
+The “value” field should refer to a column that will contain the numeric value (most likely a percentage) for this particular user/course/type/period.
+
+Example:
+
+![](https://image.ibb.co/mwJqDo/5.png)
+
+Now after we have saved these changes, we can run a test MIS query to make sure it is returning the correct data. For example, using the MIS database view I showed you earlier, I can run a test query looking for any data related to the user with the username “271040”, and I get the following output:
+
+```
+Array
+(
+[0] => Anon Object
+(
+[username] => 271040
+[course] =>
+Bedford College Electronic Learning Blue Print Administration User Guide 27
+[type] => Attendance
+[period] => Last 28 Days
+[value] => 80
+)
+[1] => Anon Object
+(
+[username] => 271040
+[course] =>
+[type] => Attendance
+[period] => Last 7 Days
+[value] => 70
+)
+[2] => Anon Object
+(
+[username] => 271040
+[course] =>
+[type] => Attendance
+[period] => Total
+[value] => 90
+)
+[3] => Anon Object
+(
+[username] => 271040
+[course] =>
+[type] => Punctuality
+[period] => Last 28 Days
+[value] => 11
+)
+Etc……………
+)
+```
+
+
+**Data**
+
+The “Data” tab allows us to import Attendance data directly into our Moodle database, using a CSV spreadsheet. You can download an example csv and a template csv to fill out with data to be imported.
+
+You can also choose what to do should the import script come across any users or courses that don’t actually exist in Moodle.
+
+You could use this to manually import Attendance data every day/week/etc… but if possible, the best thing to do (if you want to use the Moodle database) would be to setup a cron, using the “Crons” tab.
+
+**Crons**
+
+To setup a cron, first choose to enable it. Then choose when you want the cron to run. You can choose either a specific time, or to run “Every…”
+
+For example if you choose:
+- Timing: Specific Time
+- Hour: 05
+- Minute: 30
+
+Then the cron will run at 05:30 every day.
+
+If you choose:
+- Timing: Every…
+- Hour: 01
+- Minute: 15
+
+Then the cron will run every 1 hour and 15 minutes.
+
+Lastly all you have to do is specify where on your server the CSV file will be located to process and import.
+
+The cron will use the exact same script to import the data as is run when you run the import manually from the “Data” tab. So the best thing to do is to test it first using the “Data” tab to ensure that your CSV is in the correct format and working, and then set it up as a cron.
+
+If the cron attempts to run but cannot find the file specified, it will fail.
+
+Best practice would be to have the CSV automatically generated and placed in that location every _x_ hours/days.
+
+
+Once you have finished setting up your Plugin, you will need to add it to a Plugin Group and ensure it is enabled.
+
+Then if you view a student’s ELBP, you should see the Attendance plugin is now available.
+
+![](https://image.ibb.co/cDniYo/6.png)
