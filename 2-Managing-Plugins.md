@@ -539,3 +539,248 @@ Then if you view a student’s ELBP, you should see the Challenges plugin is now
 ![](https://image.ibb.co/fMgJYo/12.png)
 
 
+### 2.1.11 Learning Styles
+
+The Learning Styles plugin allows the student to take a short questionnaire, which will then calculate their Learning Style. This is based on a custom questionnaire developed for the ELBP, which in future versions you will be able to customise.
+
+**Settings**
+
+The “Settings” tab allows us to see the default questions and answers, which are used to calculate the user’s Learning Style.
+
+This Learning Style plugin uses the VAK (Visual [Linguistic, Spatial], Auditory, Kinesthetic) Learning Styles paradigm, so each answer gives points to a certain style, which are then averaged out at the end. At the moment you cannot change these without changing things directly in the database, but in future versions you will be able to edit/add/delete questions, answers and possibly styles.
+
+Once you have finished setting up your Plugin, you will need to add it to a Plugin Group and ensure it is enabled.
+
+Then if you view a student’s ELBP, you should see the Learning Styles plugin is now available.
+
+![](https://image.ibb.co/j61kDo/13.png)
+
+
+### 2.1.12 Custom Plugins
+
+As well as all the plugins supplied with the ELBP, you can create your own customised ones if there is something else you would like on the students’ ELBPs which isn’t covered by any of our plugins.
+
+To create a Custom Plugin, go to the “Plugins” tab of the main Configuration. To create a new one from scratch, give it a title and click “Create”. Or if someone has exported a Custom Plugin for you to import, you can choose the XML file to import it from instead.
+
+We will be creating a new one from scratch for this example.
+
+Once you have created the plugin, it should appear in the “Manage Plugins” list, highlighted yellow. Click on “Settings” and we will set it up.
+
+The “Block Configuration” section has the usual settings, where you can change the plugin’s display name and colours.
+Now onto the “Plugin Structure” section. This is where we decide what type of plugin we are creating. You have 5 options to choose from:
+
+- Single Report – This is a single set of form fields, which the user can fill out. They can update their responses whenever they like, but there is only one instance of them. Think of it like the Student Profile. That might have fields like Date of Birth, Address, etc… You only fill them out once, although you can change them later on.
+- Multi Report – This is a set of form fields which can be filled out numerous times, creating new instances. Think of it like a Tutorial. You have boxes to fill out like “Description”, “Comments by Tutor”, “Comments by Student”, etc… but then a few weeks later you want to fill out another new tutorial, using the same boxes.
+- Incremental Report – This is a set of form fields which can be used to append data to a report. Think of it like a table, with each new instance being a row you are adding to the table.
+- Internal DB Report – This lets you define an SQL query to run on your Moodle database, and field mappings so that you can display the information. For example you could set it up to run a query to display all the students courses they are enrolled on, or all the assignments they have submitted on their courses, etc… It is up to you what you want the query to do.
+- External DB Report – This is the same as the Internal DB Report, except that instead of running it against your Moodle database, you setup an MIS connection and run it against an external database.
+
+Next we have the “Summary Configuration” section, where we can set a summary title (this is what appears in the summary box, e.g. “Your Targets”, “Your Tutorials”, etc…) and you can upload an icon to appear in the box (should be 64x64 pixels like the other icons).
+
+Once you have chosen what plugin structure to use, we can edit the settings of the Custom Plugin.
+
+**2.1.12.1 Single Report / Multi Report / Incremental Report**
+
+**Settings**
+
+The “Settings” tab of the Single Report, Multi Report and Incremental Report, allows us to define a set of Attributes to appear in the plugin, which can be filled out by the student. For more information on plugin attributes, see that section of the wiki.
+
+**2.1.12.2 Internal DB Report**
+
+**Settings**
+
+The “Settings” tab of the Internal DB Report structure allows you to input an SQL query to be run for the student. You can use various placeholders to insert things like the student’s id, username, etc…
+
+You can then choose whether the query is going to return 1 row, or multiple rows which should be looped through.
+
+Finally you can then create the field mappings for the fields that you want to be displayed on the ELBP.
+
+You can also run a test query to make sure it is returning the data you expect, but for testing purposes you will need to replace any placeholders with actual values.
+
+Example:
+
+![](https://image.ibb.co/kkoe68/14.png)
+
+Becomes:
+
+![](https://image.ibb.co/gGciYo/15.png)
+
+**2.1.12.3 External DB Report**
+
+**Settings**
+
+To use an External DB report, first you will need to go back to the “MIS” tab of the main configuration and create a new MIS connection (unless you already have one you want to use) and assign it to the Custom Plugin.
+
+Now the “Settings” tab of the External DB Report will allow you to setup the SQL query and field mappings.
+
+Example:
+
+![](https://image.ibb.co/kbnNR8/16.png)
+
+Becomes:
+
+![](https://image.ibb.co/bTuDYo/17.png)
+
+
+**Permissions**
+
+The “Permissions” tab for the Custom Plugin will allow you to define what users can and cannot do with the plugin, based on their role. What permissions are shown depends on the Structure of the plugin, as some Structures allow for more things to be done with them, than others.
+
+The permissions check on the student’s ELBP will go through System roles, Course roles, User roles and Front Page roles to see if the user has a given permission.
+
+For example, say we were looking at the ELBP of student ID 123, on course ID 4. Also say that you are the Personal Tutor of that student, and finally say the permissions were set so that only Teachers can print the plugin off and only Personal Tutors and Students can edit the plugin.
+
+When checking if the logged in user can print, it will say:
+- In the System context are we a teacher? – No
+- Are we a teacher on Course ID 4? – No
+- Are we assigned to User ID 123 as a Teacher? – No
+- Are we a teacher on Course ID 1 (Front page)? - No
+
+When checking if the logged in user can edit, it will say:
+- In the System context are we a Personal Tutor or a Student? – No
+- Are we assigned to Course ID 4 as a Personal Tutor? – No
+- Are we a student on Course ID 4? – No
+- Are we assigned to User ID 123 as a Personal Tutor? – Yes
+
+So the permission is granted.
+
+
+## 2.2 External Plugins
+
+External Plugins can be installed by selecting the relevant path to the plugin in the drop-down menu, in the "Install New Plugin" section and then changing the filename to install from (where required), by clicking on the small, grey file path.
+
+### 2.2.1 Timetable
+
+The Timetable plugin is an external plugin that comes in its own elbp_timetable block (which can be added to a course page, the same as other blocks), which allows staff and students to the student’s timetable in daily, weekly, monthly and yearly views.
+
+To install this plugin, choose “External Plugin” from the drop down menu, then select “Block” and then “elbp_timetable” and click Install.
+
+**Main**
+
+As well as the core options, we can choose whether or not we want to try and link timetable records to Moodle courses.
+
+Next we have the “Time Settings” section, where we can define what hour the Timetable should start and end, and how many minutes should it be broken down by.
+
+Next we have the “Colour Settings” where we can choose the default colours for each day on the Timetable (users can change these individually as well).
+
+
+
+If you want to use the Moodle database to store your Timetable information, you can skip the “MIS” tab and move onto the “Data” tab. 
+
+If you want to use an external database, you can skip the “Data” and “Crons” tabs and go to the “MIS” tab.
+
+
+**MIS**
+
+The “MIS” tab lets you setup the Timetable to draw in data from an external database. To do this, the first thing you will need to do is return to the “MIS” tab of the main configuration and create a new MIS connection (unless you already have done so) and link it up to the Timetable plugin. Now if you return to the “MIS” tab in the Timetable settings and change the tickbox from “Moodle Database” to “MIS” and save the change, now we should see some extra MIS settings.
+
+So to setup the MIS connection, first we need to enter the name of the table or view what we will be querying. Then – optionally – any SQL you need to be executed after the connection is established.
+
+Next we need to choose which day numbering system our external database is using: 0-6 (Sun-Sat), or 1-7 (Mon-Fri).
+
+Next we need to choose how we are going to find a user in the table/view, will it be by their Moodle username or their Moodle idnumber field?
+
+Then we move onto the “MIS Field Mappings”, where we define what columns in the external database we need to return.
+The “ID” field should refer to a unique id column (this is optional, but helpful).
+
+The “Day Number” field should refer to a column containing the number of the day that particular record is for, e.g. where Monday = 1 to Sunday = 7, or Sunday = 0 to Saturday = 6. This is so we can order it by day.
+
+The “Day Name” field should refer to a column containing the name of the day that particular record is for.
+
+The “Username” field should refer to a column containing data that will match the user’s Moodle username or Moodle idnumber, depending on which you chose in that setting previously.
+
+The “Lesson Name” field should refer to a column containing the title of the lesson, to be displayed.
+
+The “Teaching Staff” field should refer to a column containing a string of all the teachers that are relevant for this particular lesson.
+
+The “Course” field should refer to a column containing data that will match the course’s Moodle shortname or Moodle idnumber (if you chose to try and link to Moodle courses by one of these fields).
+
+The “Room” field should refer to a column containing the name of the room this lesson will be taking place in.
+
+The “Start Time” field should refer to a column containing the time that this lesson starts. This must be in the format “00:00”, e.g. “12:30”.
+
+The “End Time” field should refer to a column containing the time that this lesson ends. This must be in the format “00:00”, e.g. “17:00”.
+
+The “Start Date” field should refer to a column containing the date that this lesson series starts. This must be in the format “dd-mm-yyyy”, e.g. “21-09-2014”.
+
+The “End Date” field should refer to a column containing the date that this lesson series ends. This must be in the format “dd-mm-yyyy”, e.g. “31-06-2015”.
+
+Once we have saved these settings, we can run a test MIS query at the bottom of the page, by supplying a username to be queried against, so that we can see what data is being returned.
+
+Example: Given the following external database table/view:
+
+![](https://image.ibb.co/dAoAeT/18.png)
+
+We can see what columns we need to link up to which field mappings. However, the start and end dates are in the wrong format, so to get them into the dd-mm-yyyy format, we will need to apply a function and alias to that field.
+
+So our MIS settings would be:
+
+![](https://image.ibb.co/dGDtzT/19.png)
+
+Now if we run a test MIS query, we can see that the correct data is being returned:
+
+```
+ID: 1 
+UserID: 3 
+User Full Name: Test Student 
+Course: C001-14 
+Description: Testing Stuff 
+Start Date: 01-03-2014 
+End Date: 01-03-2015 
+Start Time: 09:00 
+End Time: 11:00 
+Day Number: 2 
+Staff: Conn, Mark, Nadine 
+Room: A16
+etc...
+```
+
+**Data**
+
+If you prefer to use the Moodle database, the “Data” tab allows you to import Timetable data manually into your database, using a CSV spreadsheet (example and template available on this page).
+
+You can also choose what the script should do if it comes across any users or courses that do not exist in your Moodle system.
+
+Whilst you can just use this to manually import data as and when you need to, the best thing to do would be to setup a Cron to run automatically to import the data.
+
+**Crons**
+
+To setup a cron, first choose to enable it. Then choose when you want the cron to run. You can choose either a specific time, or to run “Every…”
+
+For example if you choose:
+- Timing: Specific Time
+- Hour: 05
+- Minute: 30
+
+Then the cron will run at 05:30 every day.
+
+If you choose:
+- Timing: Every…
+- Hour: 01
+- Minute: 15
+
+Then the cron will run every 1 hour and 15 minutes.
+
+Lastly all you have to do is specify where on your server the CSV file will be located to process and import.
+
+The cron will use the exact same script to import the data as is run when you run the import manually from the “Data” tab. So the best thing to do is to test it first using the “Data” tab to ensure that your CSV is in the correct format and working, and then set it up as a cron.
+
+If the cron attempts to run but cannot find the file specified, it will fail.
+
+Best practice would be to have the CSV automatically generated and placed in that location every night, or every [whatever period you want it to run].
+
+
+Once you have finished setting up your Plugin, you will need to add it to a Plugin Group and ensure it is enabled.
+
+Then if you view a student’s ELBP, you should see the Timetable plugin is now available.
+
+![](https://image.ibb.co/gWyXto/20.png)
+
+
+### 2.2.2 Grade Tracker
+
+Information coming soon...
+
+### 2.2.3 Parent Portal
+
+Information coming soon...
