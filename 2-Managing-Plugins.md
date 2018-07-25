@@ -466,3 +466,76 @@ Once you have finished setting up your Plugin, you will need to add it to a Plug
 Then if you view a student’s ELBP, you should see the Register plugin is now available.
 
 ![](https://image.ibb.co/hr4SR8/9.png)
+
+
+### 2.1.8 Course Reports
+
+The Course Reports plugin allows teaching staff to create reports as an overview of how the student is performing on their course. They can also create periodical reports (e.g. termly) and combine individual reports into one large report.
+
+**Settings**
+
+The “Settings” tab allows us to firstly choose what type of courses we want to be able to store Course Reports against. If you do not use Meta/Child courses, or are unsure, just tick “Both”. Then choose which field should be used to display the name of the course.
+
+Next we can define attributes to be included in Course Reports, so we can record whatever data we want. By default these are empty. For more information on plugin attributes, see that section of the wiki.
+
+Next we can edit the “Review Questions” and their possible values. These are a series of options the staff member will be able to fill out when creating the report, to summarise how the student is doing in those various areas.
+
+Next we can put in some instructions for staff to see when creating a new Course Report.
+
+And finally we can hook data into our course reports from other plugins, if it is supported.
+
+The supported hooks for Course Reports are currently:
+- Attendance – This will bring through the student's Attendance data for that course
+
+**Periodical**
+
+The “Periodical” tab allows us to setup Periodical Reports. We can enable/disable it, and also choose which data to hook into the Periodical Reports.
+
+Once you have finished setting up your Plugin, you will need to add it to a Plugin Group and ensure it is enabled.
+
+Then if you view a student’s ELBP, you should see the Course Reports plugin is now available.
+
+![](https://image.ibb.co/daX3zT/10.png)
+
+
+### 2.1.9 Additional Support
+
+The Additional Support plugin is similar to the Tutorials plugin, and allows staff members assigned to a student as Additional Support Tutors to record support sessions they have with the student, in the same way the Personal Tutor records Tutorial sessions.
+
+**Main**
+
+As well as the core options, we also have the “Additional Support Configuration” section where we can set any instructions we want to be displayed to the staff member when creating a new support session. Then we can set the number of most recent sessions to be displayed in the summary box, by default this is 5. Then we can enable/disable Confidence levels, which lets the student set how confident they are at achieving the targets set for them, as well as the score maximum, by default this is 1-5. Then various other settings such as should the Targets lock for editing after the deadline has passed? Should the Targets be deleted if the session is deleted? And do you want a box to be able to email the session details to other interested parties, such as the students Personal Tutor, Teaching Staff, etc…
+
+**Settings**
+
+Next we can define attributes to be included in Additional Support Sessions, so we can record whatever data we want. By default this ise: Session Information. For more information on plugin attributes, see that section of the wiki.
+
+We can also hook data into our Support Sessions from other plugins. If you want the Support Session to be able to have Targets created for it and assigned to it, you will need to hook in “Targets”.
+
+
+Once you have finished setting up your Plugin, you will need to add it to a Plugin Group and ensure it is enabled.
+
+The student will have to have at least 1 staff member assigned to them via the Additional Support Tutor otherwise it will simply say that they are not assigned for Additional Support. This can be done through the dashboard, by following the My Students link on the ELBP block.
+
+![](https://image.ibb.co/nrG2to/11.png)
+
+
+### 2.1.10 Challenges
+
+The Challenges plugin allows the student to highlight areas that they feel may impact upon their academic success, such as Home Life, Finances, Health, etc…
+
+**Settings**
+
+The “Settings” tab lets us define what possible Challenges the students can choose from, by giving them a name and an icon. By default these challenges will be:
+
+Alcohol/Substance Abuse, Child/Adult Care, Communication Skills, Computer Skills, Cultural Issues, Disability, English Skills, Exam Anxiety, Family Life, Finances, Grief/Loss, Health, Housing/Shelter, Legal Issues, Motivation, Relationship Problems, Stress, Time Management, Transportation, Unclear Goals/Career Choices.
+
+You can assign icons to them by supplying an image URL as well.
+
+Once you have finished setting up your Plugin, you will need to add it to a Plugin Group and ensure it is enabled.
+
+Then if you view a student’s ELBP, you should see the Challenges plugin is now available.
+
+![](https://image.ibb.co/fMgJYo/12.png)
+
+
