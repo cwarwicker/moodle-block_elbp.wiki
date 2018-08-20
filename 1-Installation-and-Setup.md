@@ -4,7 +4,7 @@ The following instructions are aimed at the Moodle administrators who will be in
 
 |      Setting  |      Value    | 
 | ------------- |:-------------:|
-| Moodle Version     | 3.1, 3.2, 3.3, 3.4 |
+| Moodle Version     | 3.1, 3.2, 3.3 |
 | PHP Extensions     | [fileinfo](http://php.net/manual/en/ref.fileinfo.php) |
 | PHP Settings/Modules | `mod_rewrite enabled` `php short tags enabled`      |
 
