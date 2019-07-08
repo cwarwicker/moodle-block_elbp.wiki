@@ -4,7 +4,7 @@ Fields must be enclosed in double quotes and separated with commas. If you are c
 
 If a field is Optional, the column must still exist in the CSV, it just means it doesn’t need to have any data in it.
 
-**Note: Data Import is not the same as an MIS connection.**
+**Note: Data Import is not the same as an MIS connection. Specifications for MIS connections will be shown on the relevant MIS configuration screen inside the ELBP.**
 
 ## 5.1 Attendance
 
